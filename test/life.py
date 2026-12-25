@@ -1,9 +1,10 @@
 # no help (Ryu can die, continue, pause): soft locks, Ryu lost off screen, wrong counters, odd values, every area incl. the elevator
 import sys,random; sys.path[:0]=['tools','test']
 from jump import *
+import os; DF=int(os.environ.get('DF','0'))
 from multiprocessing import Pool
 def run(a):
-    rom,st,m,s,seed,N=a; g=start(rom,st,s,m); g.cmd('render 0'); r=random.Random(seed*77+s); ev={}; off=0; last=None; hold=0; xs=[99,0,99,0]; frz=0
+    rom,st,m,s,seed,N=a; g=start(rom,st,s,m); g.cmd('render 0'); g.poke(0xc0a4,DF); r=random.Random(seed*77+s); ev={}; off=0; last=None; hold=0; xs=[99,0,99,0]; frz=0
     def E(k,*i): ev.setdefault(k,[0,(t,)+i]); ev[k][0]+=1
     for t in range(N):
         g.up('RLUDABSs')

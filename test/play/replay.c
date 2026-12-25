@@ -18,4 +18,4 @@ int main(int c,char**a){ GB_random_set_enabled(false); GB_gameboy_t*g=GB_alloc()
   int skipto=c>8?atoi(a[8]):0; if(fr<skipto){ GB_set_rendering_disabled(g,fr<skipto-3); continue; }
   if(c>6&&fr%step==0){ printf("%d",fr); for(int i=0;i<256;i+=32) if(W(0xc400+i)){printf(" ["); for(int j=0;j<24;j++) printf("%02x",W(0xc400+i+j)); printf("]");} printf(" c1c0 %02x%02x.. c8:%02x%02x%02x%02x%02x inv %02x\n",W(0xc1c0),W(0xc1c1),W(0xc1c8),W(0xc1c9),W(0xc1ca),W(0xc1cb),W(0xc1cc),W(0xc095)); }
   if(fr%step==0){ snprintf(n,300,"%s/%06d.ppm",a[4],fr); FILE*o=fopen(n,"wb"); fprintf(o,"P6 160 144 255\n"); for(int i=0;i<160*144;i++){uint8_t z[3]={px[i]>>16,px[i]>>8,px[i]};fwrite(z,1,3,o);} fclose(o);} }
- printf("end %d mode %d/%d pc %04x minsp %04x\n",fr,W(0xc001),W(0xc002),g->pc,minsp); }
+ printf("c0a4 %02x ",W(0xc0a4)); printf("end %d mode %d/%d pc %04x minsp %04x\n",fr,W(0xc001),W(0xc002),g->pc,minsp); }
