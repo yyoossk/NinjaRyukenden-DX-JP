@@ -1,0 +1,11 @@
+# ROM と、ROM から作られるものは入れない
+*.gb
+*.gbc
+*.zip
+*.ips
+work/
+in/*
+!in/README.txt
+sameboy-harness/bin/
+sameboy-harness/deps/
+__pycache__/
