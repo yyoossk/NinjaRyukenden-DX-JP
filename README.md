@@ -53,4 +53,6 @@ python3 test/fuzz.py work/nrd.gbc n cgb 450 1   # 自動プレイ
 
 必ずこのフォルダの一番上から実行します。`NOFIX=1 python3 tools/build.py work/old.gbc` で、元ロムのバグ修正（5〜13）を入れない ROM ができます（比べる用）。
 
-まだ確かめていないこと：ラスボス戦、最初から最後までの通しプレイ、実機。
+`test/last2.py`（ラスボスの2つの姿からエンディングまで）、`test/lift.py`（最後の昇降機）、`test/menu.py`（メニュー）、`test/life.py`・`test/leak.py`（全エリアの自動プレイ）は、元ロム（`j`）と修正後（`n`）の両方で動く。先に `python3 test/last.py 1 n 10 0` でラスボスの部屋のステートを作る。
+
+まだ確かめていないこと：最初から最後までの通しプレイ、実機。
