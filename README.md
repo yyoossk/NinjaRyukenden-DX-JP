@@ -55,4 +55,16 @@ python3 test/fuzz.py work/nrd.gbc n cgb 450 1   # 自動プレイ
 
 `test/last2.py`（ラスボスの2つの姿からエンディングまで）、`test/lift.py`（最後の昇降機）、`test/menu.py`（メニュー）、`test/life.py`・`test/leak.py`（全エリアの自動プレイ）は、元ロム（`j`）と修正後（`n`）の両方で動く。先に `python3 test/last.py 1 n 10 0` でラスボスの部屋のステートを作る。
 
-まだ確かめていないこと：最初から最後までの通しプレイ、実機。
+### 通しプレイ
+
+`test/play/full.inp` は、電源を入れてからエンディングの最後まで進むボタン操作の記録（無敵・ワープなし、1フレーム1バイト）。`64335F56` の ROM で確かめてある。
+
+```
+./test/play/build.sh
+mkdir -p run/shot
+./run/replay work/nrd.gbc sameboy-harness/bin/cgb_boot.bin test/play/full.inp run/shot 150
+```
+
+`run/play` は、この記録を自動で作り直すプログラム（ROM を変えたとき用）。
+
+まだ確かめていないこと：無敵を使わない通しプレイ、実機。

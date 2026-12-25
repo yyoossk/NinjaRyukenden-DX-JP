@@ -9,3 +9,4 @@ in/*
 sameboy-harness/bin/
 sameboy-harness/deps/
 __pycache__/
+run/
